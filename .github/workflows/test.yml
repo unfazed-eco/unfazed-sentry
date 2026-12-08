@@ -28,6 +28,23 @@ jobs:
           uv sync
           uv pip install --python .venv/bin/python "sentry-sdk==${{ matrix.sentry-sdk-version }}"
       - name: "Run format"
+        env:
+          UV_NO_SYNC: "1"
         run: make format
+      - name: "Verify sentry-sdk version"
+        env:
+          SENTRY_SDK_VERSION: "${{ matrix.sentry-sdk-version }}"
+        run: |
+          .venv/bin/python - <<'PY'
+          import os
+          import sentry_sdk
+
+          expected = os.environ["SENTRY_SDK_VERSION"]
+          assert sentry_sdk.VERSION == expected, (
+              f"Expected sentry-sdk {expected}, got {sentry_sdk.VERSION}"
+          )
+          PY
       - name: "Run Test"
+        env:
+          UV_NO_SYNC: "1"
         run: make test
