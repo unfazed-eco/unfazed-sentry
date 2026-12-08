@@ -8,12 +8,13 @@ on:
 
 jobs:
   tests:
-    name: "Python ${{ matrix.python-version }}"
+    name: "Python ${{ matrix.python-version }} / sentry-sdk ${{ matrix.sentry-sdk-version }}"
     runs-on: "ubuntu-latest"
 
     strategy:
       matrix:
         python-version: ["3.12"]
+        sentry-sdk-version: ["2.22.0", "3.0.2"]
 
     steps:
       - uses: "actions/checkout@v4"
@@ -25,6 +26,7 @@ jobs:
         run: |
           pip install uv
           uv sync
+          uv pip install --python .venv/bin/python "sentry-sdk==${{ matrix.sentry-sdk-version }}"
       - name: "Run format"
         run: make format
       - name: "Run Test"

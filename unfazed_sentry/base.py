@@ -29,9 +29,7 @@ class UnfazedSentry:
         if hasattr(exception, "should_capture") and not exception.should_capture:
             return
 
-        # TODO
-        # push_scope is deprecated in next version
-        with sentry_sdk.push_scope() as scope:
+        with sentry_sdk.new_scope() as scope:
             for handler in self.scope_handlers:
                 handler(scope, **kwargs)
             sentry_sdk.capture_exception(exception)

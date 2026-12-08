@@ -1,10 +1,10 @@
 [project]
 name = "unfazed-sentry"
-version = "0.0.2"
+version = "0.0.3"
 description = "Sentry client for Unfazed"
 readme = "README.md"
 dependencies = [
-    "sentry-sdk>=2.22.0",
+    "sentry-sdk>=2.22.0,<4",
     "unfazed>=0.0.7",
 ]
 
